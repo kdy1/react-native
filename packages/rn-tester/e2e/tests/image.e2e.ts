@@ -7,7 +7,7 @@
  * @format
  */
 
-import {openModule, searchExamples} from './helpers/rntester.ts';
+import {openExample, searchExamples} from './helpers/rntester.ts';
 import {describe, test} from '@e2e-dev/mobile';
 import {expect} from 'e2e';
 
@@ -17,8 +17,11 @@ describe('Image', () => {
     device,
     screen,
   }) => {
-    await openModule({app, device, screen}, 'Image');
-    await screen.getByText('Plain Network Image with `source` prop.').waitFor();
+    await openExample(
+      {app, device, screen},
+      'ImageExample',
+      screen.getByText('Plain Network Image with `source` prop.'),
+    );
     await searchExamples({app, device, screen}, 'Image.getSize');
 
     await screen.getByTestId('platform-test-results').tap();
@@ -40,11 +43,10 @@ describe('Image', () => {
     'loads a progressive JPEG',
     {platforms: ['android']},
     async ({app, device, screen}) => {
-      await openModule({app, device, screen}, 'Image');
-      await searchExamples({app, device, screen}, 'Progressive JPEG');
-
-      await screen.scrollUntilVisible(
-        screen.getByTestId('image-progressive-jpeg'),
+      await openExample(
+        {app, device, screen},
+        'ImageExample/progressive-jpeg',
+        'image-progressive-jpeg',
       );
 
       // loadStart fires on mount, which proves the progressive load path ran.
@@ -61,16 +63,15 @@ describe('Image', () => {
     'resolves the size of local drawables with Image.getSize',
     {platforms: ['android']},
     async ({app, device, screen}) => {
-      // RNTester appends " (android only)" to platform-specific titles.
-      const example = screen.getByText(/^Image\.getSize with local drawables/);
-      await openModule({app, device, screen}, 'Image');
-      await searchExamples({app, device, screen}, 'local drawables');
-      await screen.scrollUntilVisible(example);
-      await example.tap();
-
-      await screen
-        .getByText('Run Image.getSize on local drawable resources')
-        .tap();
+      const run = screen.getByText(
+        'Run Image.getSize on local drawable resources',
+      );
+      await openExample(
+        {app, device, screen},
+        'ImageExample/vector-drawable-getsize',
+        run,
+      );
+      await run.tap();
 
       await expect(screen.getByText('24x24 dp')).toBeVisible({
         timeout: 10_000,
@@ -92,9 +93,11 @@ describe('Image', () => {
     {platforms: ['android']},
     async ({app, device, screen}) => {
       const example = screen.getByTestId('image-wide-gamut');
-      await openModule({app, device, screen}, 'Image');
-      await searchExamples({app, device, screen}, 'Wide Gamut');
-      await screen.scrollUntilVisible(example, {timeout: 10_000});
+      await openExample(
+        {app, device, screen},
+        'ImageExample/wide-gamut',
+        example,
+      );
       await screen.getByText('alpha: loaded').waitFor({timeout: 15_000});
       await screen.scrollUntilVisible(screen.getByText('sRGB: loaded'), {
         timeout: 20_000,
@@ -117,9 +120,11 @@ describe('Image', () => {
     {platforms: ['android']},
     async ({app, device, screen}) => {
       const example = screen.getByTestId('image-blur-prefetch');
-      await openModule({app, device, screen}, 'Image');
-      await searchExamples({app, device, screen}, 'Blur Radius with Prefetch');
-      await screen.scrollUntilVisible(example, {timeout: 10_000});
+      await openExample(
+        {app, device, screen},
+        'ImageExample/blur-radius-prefetch',
+        example,
+      );
 
       await screen.getByText('prefetch: ok').waitFor({timeout: 20_000});
       await screen

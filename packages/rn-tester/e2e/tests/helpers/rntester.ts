@@ -74,21 +74,6 @@ export async function openExample(
 }
 
 /**
- * Launches RNTester and opens a module from the component list, filtered with
- * the search field. `module` is the module's title, which is also its row's
- * test id.
- */
-export async function openModule(
-  fixtures: RNTesterFixtures,
-  module: string,
-): Promise<void> {
-  const {screen} = fixtures;
-  await openComponentList(fixtures);
-  await screen.getByTestId('explorer_search').fill(module);
-  await screen.getByTestId(module).tap();
-}
-
-/**
  * Filters the examples of the open module with its search field and hides the
  * keyboard.
  */

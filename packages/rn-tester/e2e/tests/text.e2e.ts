@@ -7,7 +7,7 @@
  * @format
  */
 
-import {openModule, searchExamples} from './helpers/rntester.ts';
+import {openExample} from './helpers/rntester.ts';
 import {describe, test} from '@e2e-dev/mobile';
 import {expect} from 'e2e';
 
@@ -17,9 +17,11 @@ describe('Text', () => {
     device,
     screen,
   }) => {
-    await openModule({app, device, screen}, 'Text');
-
-    await searchExamples({app, device, screen}, 'Background Color');
+    await openExample(
+      {app, device, screen},
+      'TextExample/background-border-width',
+      screen.getByText('Text with background color only'),
+    );
 
     for (const text of [
       'Text with background color only',

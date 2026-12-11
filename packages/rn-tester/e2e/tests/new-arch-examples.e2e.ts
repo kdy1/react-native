@@ -7,14 +7,17 @@
  * @format
  */
 
-import {buttonLabel, openModule} from './helpers/rntester.ts';
+import {buttonLabel, openExample} from './helpers/rntester.ts';
 import {describe, test} from '@e2e-dev/mobile';
 import {expect} from 'e2e';
 
 describe('New Architecture examples', () => {
   test.beforeEach(async ({app, device, screen}) => {
-    await openModule({app, device, screen}, 'New Architecture Examples');
-    await screen.getByText('HSBA: h: 0, s: 0, b: 0, a: 0').waitFor();
+    await openExample(
+      {app, device, screen},
+      'NewArchitectureExample',
+      screen.getByText('HSBA: h: 0, s: 0, b: 0, a: 0'),
+    );
   });
 
   test('reads constants through the interop layer', async ({screen}) => {
