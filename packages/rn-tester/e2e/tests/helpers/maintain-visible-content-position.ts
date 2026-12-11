@@ -15,8 +15,11 @@ import {expect} from 'e2e';
 
 const OFFSET_DISPLAY = 'scroll-offset-display';
 
-// How long the offset must hold still before it counts as settled.
-const SETTLE_MS = 500;
+// How long the offset must hold still before it counts as settled. A scroll
+// or momentum updates the offset on every frame, so a pause this long means it
+// has stopped. A wait that ends before the list adjusts fails the offset check
+// that follows, so a window too short shows up as a failure.
+const SETTLE_MS = 300;
 
 /**
  * Opens the FlatList maintainVisibleContentPosition example in portrait.
