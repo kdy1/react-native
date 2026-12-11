@@ -15,6 +15,7 @@ import {expect} from 'e2e';
 // does not export the fixture's type.
 type Device = {
   alert(action: 'accept' | 'dismiss'): Promise<void>;
+  dismissKeyboard(): Promise<void>;
   setOrientation(
     orientation:
       | 'portrait'
@@ -67,6 +68,33 @@ export async function openExample(
     await device.alert('accept');
   }
   await expect(ready).toBeVisible({timeout: LAUNCH_TIMEOUT});
+}
+
+/**
+ * Launches RNTester and opens a module from the component list, filtered with
+ * the search field. `module` is the module's title, which is also its row's
+ * test id.
+ */
+export async function openModule(
+  fixtures: RNTesterFixtures,
+  module: string,
+): Promise<void> {
+  const {screen} = fixtures;
+  await openComponentList(fixtures);
+  await screen.getByTestId('explorer_search').fill(module);
+  await screen.getByTestId(module).tap();
+}
+
+/**
+ * Filters the examples of the open module with its search field and hides the
+ * keyboard.
+ */
+export async function searchExamples(
+  {device, screen}: RNTesterFixtures,
+  query: string,
+): Promise<void> {
+  await screen.getByTestId('example_search').fill(query);
+  await device.dismissKeyboard();
 }
 
 /**
