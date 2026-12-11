@@ -13,7 +13,16 @@ import {expect} from 'e2e';
 
 // The parts of the `device` fixture these helpers use. `@e2e-dev/mobile`
 // does not export the fixture's type.
-type Device = {alert(action: 'accept' | 'dismiss'): Promise<void>};
+type Device = {
+  alert(action: 'accept' | 'dismiss'): Promise<void>;
+  setOrientation(
+    orientation:
+      | 'portrait'
+      | 'portrait-upside-down'
+      | 'landscape-left'
+      | 'landscape-right',
+  ): Promise<void>;
+};
 
 export type RNTesterFixtures = {app: App; device: Device; screen: Screen};
 
@@ -58,4 +67,12 @@ export async function openExample(
     await device.alert('accept');
   }
   await expect(ready).toBeVisible({timeout: LAUNCH_TIMEOUT});
+}
+
+/**
+ * Matches a button label in any case. Android shows the title of a `Button` in
+ * upper case.
+ */
+export function buttonLabel(label: string): RegExp {
+  return new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
 }
