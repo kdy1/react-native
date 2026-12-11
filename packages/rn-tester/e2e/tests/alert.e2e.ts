@@ -13,6 +13,7 @@ import {expect} from 'e2e';
 import {openExample} from './helpers/rntester.ts';
 
 describe('Alert', () => {
+  // Android shows button labels in upper case.
   test('shows an alert with a default button', async ({
     app,
     device,
@@ -29,7 +30,7 @@ describe('Alert', () => {
     await expect(
       screen.getByText('An external USB drive has been detected!'),
     ).toBeVisible();
-    await expect(screen.getByRole('button', 'OK')).toBeVisible();
+    await expect(screen.getByRole('button', /^OK$/i)).toBeVisible();
   });
 
   test('shows an alert with three buttons', async ({app, device, screen}) => {
@@ -44,6 +45,6 @@ describe('Alert', () => {
     await expect(
       screen.getByText('Do you want to save your changes?'),
     ).toBeVisible();
-    await expect(screen.getByRole('button', 'Cancel')).toBeVisible();
+    await expect(screen.getByRole('button', /^Cancel$/i)).toBeVisible();
   });
 });
