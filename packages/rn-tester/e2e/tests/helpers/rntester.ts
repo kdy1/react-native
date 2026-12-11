@@ -52,16 +52,19 @@ export async function openComponentList({
  * when it appears.
  */
 export async function openExample(
-  {app, device, screen}: RNTesterFixtures,
+  fixtures: RNTesterFixtures,
   path: string,
   readyOn: string | Locator,
 ): Promise<void> {
+  const {app, device, screen} = fixtures;
   const ready =
     typeof readyOn === 'string' ? screen.getByTestId(readyOn) : readyOn;
   const prompt = screen.getByRole('alert');
   // A fresh launch drops what an earlier test left on screen, such as an
-  // alert, which would keep this example from presenting its own.
-  await app.open();
+  // alert, which would keep this example from presenting its own. RNTester
+  // subscribes to links only after it renders, and drops a link that arrives
+  // earlier, so wait for the component list before sending the link.
+  await openComponentList(fixtures);
   await app.open(`/example/${path}`);
   await ready.or(prompt).waitFor({timeout: LAUNCH_TIMEOUT});
   if (await prompt.isVisible()) {
