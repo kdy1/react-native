@@ -52,7 +52,6 @@ describe(
       after = await settledOffset(screen);
       expectBetween(after - before, 40, 48);
       // Reset
-      await settledOffset(screen);
       await screen.getByText(buttonLabel('Reset')).tap();
       after = await settledOffset(screen);
       expectBetween(after, 0, 50);

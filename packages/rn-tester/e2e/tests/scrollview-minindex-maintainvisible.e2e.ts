@@ -43,11 +43,10 @@ describe('ScrollView maintainVisibleContentPosition', () => {
     after = await settledOffset(screen);
     expectBetween(after - before, 38, 44);
     // Multiple prepends
-    before = await settledOffset(screen);
+    before = after;
     await screen.getByText(buttonLabel('Add 1 item at top')).tap();
     after = await settledOffset(screen);
     expectBetween(after - before, 38, 44);
-    await settledOffset(screen);
     await screen.getByText(buttonLabel('Reset')).tap();
     after = await settledOffset(screen);
     expectBetween(after, 0, 50);

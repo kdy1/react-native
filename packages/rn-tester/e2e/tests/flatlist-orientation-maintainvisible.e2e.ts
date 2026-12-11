@@ -53,7 +53,6 @@ describe(
         await screen.getByText(buttonLabel('Add 1 item at top')).tap();
         after = await settledOffset(screen);
         expectBetween(after - before, 42, 46);
-        await settledOffset(screen);
         await screen.getByText(buttonLabel('Reset')).tap();
         after = await settledOffset(screen);
         expectBetween(after, 0, 50);

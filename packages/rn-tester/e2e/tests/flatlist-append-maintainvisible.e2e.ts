@@ -36,11 +36,10 @@ describe(
       after = await settledOffset(screen);
       expectBetween(after - before, -5, 5);
       // Multiple appends
-      before = await settledOffset(screen);
+      before = after;
       await screen.getByText(buttonLabel('Add 1 item at bottom')).tap();
       after = await settledOffset(screen);
       expectBetween(after - before, -5, 5);
-      await settledOffset(screen);
       await screen.getByText(buttonLabel('Reset')).tap();
       after = await settledOffset(screen);
       expectBetween(after, 0, 50);

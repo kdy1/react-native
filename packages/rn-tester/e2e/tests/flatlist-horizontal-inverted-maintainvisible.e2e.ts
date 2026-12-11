@@ -44,17 +44,16 @@ describe(
       after = await settledOffset(screen);
       expectBetween(after - before, 200, 208);
       // Prepend 3 items (delta should be ~612px)
-      before = await settledOffset(screen);
+      before = after;
       await screen.getByText(buttonLabel('Add 3 items at top')).tap();
       after = await settledOffset(screen);
       expectBetween(after - before, 600, 624);
       // Prepend 3 more items (delta should be ~612px)
-      before = await settledOffset(screen);
+      before = after;
       await screen.getByText(buttonLabel('Add 3 items at top')).tap();
       after = await settledOffset(screen);
       expectBetween(after - before, 600, 624);
       // Reset
-      await settledOffset(screen);
       await screen.getByText(buttonLabel('Reset')).tap();
       after = await settledOffset(screen);
       expectBetween(after, 0, 50);

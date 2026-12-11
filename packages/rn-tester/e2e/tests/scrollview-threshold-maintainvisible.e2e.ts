@@ -50,7 +50,6 @@ describe('ScrollView maintainVisibleContentPosition', () => {
     after = await settledOffset(screen);
     expectBetween(after, 0, 50);
     // Prepend with threshold enabled (offset ~0 <= threshold 100, should scroll to top)
-    await settledOffset(screen);
     await screen.getByText(buttonLabel('Add 1 item at top')).tap();
     after = await settledOffset(screen);
     expect(after).toBeLessThanOrEqual(10);

@@ -32,12 +32,14 @@ describe(
 
       let before = await settledOffset(screen);
       await screen.getByText(buttonLabel('Add 1 item at top')).tap();
-      expectBetween((await settledOffset(screen)) - before, 42, 46);
+      let after = await settledOffset(screen);
+      expectBetween(after - before, 42, 46);
 
       for (let i = 0; i < 3; i++) {
-        before = await settledOffset(screen);
+        before = after;
         await screen.getByText(buttonLabel('Add 50 items at top')).tap();
-        expectBetween((await settledOffset(screen)) - before, 2180, 2220);
+        after = await settledOffset(screen);
+        expectBetween(after - before, 2180, 2220);
       }
     });
   },
