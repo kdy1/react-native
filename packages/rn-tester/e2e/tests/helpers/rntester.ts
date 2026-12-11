@@ -1,0 +1,61 @@
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ *
+ * @format
+ */
+
+import type {App, Locator, Screen} from 'e2e';
+
+import {expect} from 'e2e';
+
+// The parts of the `device` fixture these helpers use. `@e2e-dev/mobile`
+// does not export the fixture's type.
+type Device = {alert(action: 'accept' | 'dismiss'): Promise<void>};
+
+export type RNTesterFixtures = {app: App; device: Device; screen: Screen};
+
+// A cold start of a Release build can take a while on CI.
+const LAUNCH_TIMEOUT = 120_000;
+
+/**
+ * Launches RNTester on the component list and waits for it to render.
+ */
+export async function openComponentList({
+  app,
+  screen,
+}: RNTesterFixtures): Promise<void> {
+  await app.open();
+  await expect(screen.getByTestId('explorer_search')).toBeVisible({
+    timeout: LAUNCH_TIMEOUT,
+  });
+}
+
+/**
+ * Opens an RNTester example through its `rntester://example/<path>` link and
+ * waits until `ready` is visible. Pass a test id, or a locator, of a view only
+ * that example has.
+ *
+ * iOS can ask whether to open the link in RNTester. The prompt is accepted
+ * when it appears.
+ */
+export async function openExample(
+  {app, device, screen}: RNTesterFixtures,
+  path: string,
+  readyOn: string | Locator,
+): Promise<void> {
+  const ready =
+    typeof readyOn === 'string' ? screen.getByTestId(readyOn) : readyOn;
+  const prompt = screen.getByRole('alert');
+  // A fresh launch drops what an earlier test left on screen, such as an
+  // alert, which would keep this example from presenting its own.
+  await app.open();
+  await app.open(`/example/${path}`);
+  await ready.or(prompt).waitFor({timeout: LAUNCH_TIMEOUT});
+  if (await prompt.isVisible()) {
+    await device.alert('accept');
+  }
+  await expect(ready).toBeVisible({timeout: LAUNCH_TIMEOUT});
+}

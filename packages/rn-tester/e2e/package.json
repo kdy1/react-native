@@ -1,0 +1,23 @@
+{
+  "name": "@react-native/tester-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "End-to-end tests for RNTester, written with e2e.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.3 || >=24.8.0"
+  },
+  "scripts": {
+    "test:ios": "e2e run --target ios",
+    "test:android": "e2e run --target android",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@e2e-dev/core": "0.26.1",
+    "@e2e-dev/mobile": "0.13.1",
+    "@types/node": "22.20.8",
+    "e2e": "0.26.1",
+    "typescript": "6.0.3"
+  }
+}
